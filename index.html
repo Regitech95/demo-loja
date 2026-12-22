@@ -81,7 +81,7 @@
     </article>
     <article>
       <h3>Pagamento*</h3>
-      <p>Pix, cartão ou dinheiro na retirada, combinados na confirmação do pedido.</p>
+      <p>Pix, cartão de crédito ou pagamento na entrega/retirada, na etapa de pagamento da sacola. Nesta demonstração, nenhum pagamento real é processado.</p>
     </article>
     <p class="nota">*Informações fictícias, apenas para demonstrar a estrutura da loja.</p>
   </section>
@@ -155,10 +155,85 @@
   <label class="campo">Observações (opcional)
     <textarea id="observacoes" rows="2" placeholder="Entrega, retirada, horário..."></textarea>
   </label>
+  <button class="botao-pagamento" id="ir-pagamento" disabled>Ir para o pagamento</button>
   <button class="cta largo whatsapp" id="enviar-pedido" disabled>Enviar pedido pelo WhatsApp</button>
   <p class="nota">Botão demonstrativo: abre o WhatsApp com número fictício e a mensagem do pedido pronta.</p>
 </aside>
 
 <script src="script.js"></script>
+
+<!-- Etapa de pagamento demonstrativa: nenhum pagamento real é processado nesta página. -->
+<dialog class="pgto-modal" id="pgto-modal" aria-labelledby="pgto-titulo">
+  <div class="pgto-caixa">
+    <button type="button" class="pgto-fechar" id="pgto-fechar" aria-label="Fechar pagamento">✕</button>
+
+    <div id="pgto-etapa">
+      <h2 id="pgto-titulo">Pagamento</h2>
+      <p class="pgto-aviso" role="note">⚠️ <strong>Demonstração:</strong> nenhum pagamento real é processado aqui. Não digite dados reais de cartão — use apenas os dados de teste indicados.</p>
+      <p class="pgto-total-linha">Total a pagar <strong id="pgto-total">R$ 0,00</strong></p>
+
+      <fieldset class="pgto-opcoes">
+        <legend>Como você quer pagar?</legend>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="pix" checked> <span><strong>Pix</strong><small>Aprovação imediata (demonstrativo)</small></span></label>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="cartao"> <span><strong>Cartão de crédito</strong><small>Parcele em até 6x (demonstrativo)</small></span></label>
+        <label class="pgto-opcao"><input type="radio" name="pgto-forma" value="local"> <span><strong>Pagar na entrega ou retirada</strong><small>Você paga quando receber a compra ou ao retirar na loja.</small></span></label>
+      </fieldset>
+
+      <div class="pgto-painel" id="pgto-painel-pix">
+        <canvas id="pgto-qr" width="168" height="168" role="img" aria-label="QR Code ilustrativo de demonstração, sem valor de pagamento"></canvas>
+        <p class="pgto-qr-legenda">QR Code ilustrativo — não é um código de pagamento válido.</p>
+        <label class="pgto-campo">Pix copia e cola (fictício)
+          <span class="pgto-copia">
+            <input type="text" id="pgto-codigo-pix" readonly value="00020126DEMONSTRACAO-SEM-VALOR-NAO-PAGUE5204000053039865802BR6304DEMO">
+            <button type="button" id="pgto-copiar">Copiar</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="pgto-painel" id="pgto-painel-cartao" hidden>
+        <p class="pgto-dica">Para testar, use o cartão fictício <strong>4242 4242 4242 4242</strong>, qualquer nome, validade futura e CVV de 3 dígitos. Os dados ficam só nesta tela: nada é enviado nem armazenado.</p>
+        <label class="pgto-campo">Número do cartão
+          <input type="text" id="pgto-cartao-numero" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19">
+        </label>
+        <label class="pgto-campo">Nome impresso no cartão
+          <input type="text" id="pgto-cartao-nome" autocomplete="off" placeholder="Nome de teste">
+        </label>
+        <div class="pgto-duplo">
+          <label class="pgto-campo">Validade (MM/AA)
+            <input type="text" id="pgto-cartao-validade" inputmode="numeric" autocomplete="off" placeholder="12/30" maxlength="5">
+          </label>
+          <label class="pgto-campo">CVV
+            <input type="text" id="pgto-cartao-cvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4">
+          </label>
+        </div>
+        <label class="pgto-campo">Parcelas
+          <select id="pgto-parcelas"></select>
+        </label>
+      </div>
+
+      <div class="pgto-painel" id="pgto-painel-local" hidden>
+        <p>Você paga quando receber a compra ou ao retirar na loja. Aceitamos Pix, cartão e dinheiro no ato — esta opção só registra a sua preferência no pedido demonstrativo.</p>
+      </div>
+
+      <p class="pgto-erro" id="pgto-erro" role="alert" hidden></p>
+      <button type="button" class="pgto-confirmar" id="pgto-confirmar">Confirmar pagamento (demonstração)</button>
+    </div>
+
+    <div id="pgto-confirmacao" hidden>
+      <p class="pgto-check" aria-hidden="true">✓</p>
+      <h2>Pedido demonstrativo confirmado!</h2>
+      <p class="pgto-aviso" role="note">Isto foi uma simulação: <strong>nenhum pagamento foi processado</strong> e nenhum pedido real foi enviado.</p>
+      <dl class="pgto-resumo">
+        <div><dt>Número do pedido</dt><dd id="pgto-numero-pedido">DEMO-000000</dd></div>
+        <div><dt>Forma de pagamento</dt><dd id="pgto-forma-resumo">—</dd></div>
+        <div><dt>Total</dt><dd id="pgto-total-resumo">—</dd></div>
+      </dl>
+      <button type="button" class="pgto-confirmar pgto-whats" id="pgto-enviar-whats">Enviar também pelo WhatsApp</button>
+      <button type="button" class="pgto-secundario" id="pgto-novo">Fazer novo pedido</button>
+      <button type="button" class="pgto-secundario" id="pgto-fechar-2">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>
