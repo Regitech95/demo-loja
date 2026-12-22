@@ -15,6 +15,7 @@ Projeto demonstrativo de portfólio: loja virtual com catálogo, sacola de compr
 - Etapa de pagamento demonstrativa na sacola: Pix, cartão de crédito com parcelas ou pagar na entrega/retirada, com tela de confirmação (total já com desconto do cupom)
 - Seções de entrega, trocas, pagamento e dúvidas frequentes
 - Layout responsivo, pensado primeiro para o celular
+- Movimento cinematográfico: hero em camadas com título revelado palavra por palavra, parallax leve, revelação escalonada por rolagem, contadores do próprio catálogo, barra de progresso de leitura e microinterações nos botões e cartões (CSS + JS puro, só `transform`/`opacity`, desligado com `prefers-reduced-motion`)
 - Acessibilidade: navegação por teclado, foco visível, textos alternativos de estado e respeito a `prefers-reduced-motion`
 - SEO básico: meta description, Open Graph e dados estruturados
 

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!document.querySelector(".titulo-cine"))document.documentElement.classList.remove("js-anim")},2500);</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Vitrine Urbana (loja demonstrativa)","description":"Projeto demonstrativo de portfólio. Marca e produtos fictícios."}
 </script>
@@ -50,6 +51,12 @@
       <div class="hero-cartao principal"><span>Coleção</span><strong>Essencial</strong><small>peças versáteis</small></div>
       <div class="hero-cartao secundario"><span>A partir de</span><strong>R$ 49,90</strong><small>preços fictícios</small></div>
     </div>
+  </section>
+
+  <section class="numeros revelar" aria-label="A loja em números">
+    <div class="numero"><strong id="num-produtos">0</strong><span>produtos no catálogo</span></div>
+    <div class="numero"><strong id="num-categorias">0</strong><span>categorias para explorar</span></div>
+    <div class="numero"><strong id="num-pagamento">0</strong><span>formas de pagamento</span></div>
   </section>
 
   <section class="catalogo" id="catalogo">
