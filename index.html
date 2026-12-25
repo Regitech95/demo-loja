@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Tema antes da primeira pintura: escolha salva neste aparelho ou,
+   sem escolha salva, a preferência claro/escuro do aparelho. */
+(function(){var tema=null;try{tema=localStorage.getItem("vitrine-urbana:tema")}catch(e){}
+if(tema!=="claro"&&tema!=="escuro"){tema=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"escuro":"claro"}
+document.documentElement.dataset.tema=tema;document.documentElement.style.colorScheme=tema==="escuro"?"dark":"light";})();
+</script>
 <title>Vitrine Urbana — Loja Demonstrativa | Catálogo e pedido pelo WhatsApp</title>
 <meta name="description" content="Projeto demonstrativo de portfólio: loja virtual com catálogo, busca, sacola e pedido pelo WhatsApp. Marca, produtos e preços fictícios.">
 <meta property="og:title" content="Vitrine Urbana — Loja Demonstrativa">
@@ -20,19 +28,24 @@
 <body>
 <a class="pular" href="#catalogo">Pular para o catálogo</a>
 <div class="faixa-demo">Projeto demonstrativo de portfólio — marca, produtos, preços e contato fictícios</div>
+<div class="aviso-offline" id="aviso-offline" role="status" hidden>Você está sem internet agora. A página guardada neste aparelho continua aberta para você olhar o catálogo; pedidos pelo WhatsApp só vão quando a conexão voltar.</div>
 
 <header class="topo">
   <a class="marca" href="#" aria-label="Vitrine Urbana, início">VITRINE<span>URBANA</span></a>
   <nav aria-label="Navegação principal">
     <a href="#catalogo">Catálogo</a>
-    <a href="#colecao">Coleção</a>
-    <a href="#entrega">Entrega e trocas</a>
+    <a href="#provador">Provador</a>
+    <a href="#desejos">Desejos</a>
+    <a href="#atendimento">Atendimento</a>
     <a href="#troca-facil">Troca fácil</a>
     <a href="#faq">Dúvidas</a>
   </nav>
-  <button class="botao-sacola" id="abrir-sacola" aria-haspopup="dialog">
-    Sacola <span class="contador" id="contador-sacola" aria-label="itens na sacola">0</span>
-  </button>
+  <div class="topo-acoes">
+    <button type="button" class="botao-tema" id="alternar-tema" aria-pressed="false" aria-label="Ativar tema escuro">Tema escuro</button>
+    <button type="button" class="botao-sacola" id="abrir-sacola" aria-haspopup="dialog" aria-controls="sacola" aria-expanded="false">
+      Sacola <span class="contador" id="contador-sacola" role="status" aria-label="itens na sacola">0</span>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -67,22 +80,145 @@
         <p class="selo">Catálogo</p>
         <h2>Escolha suas peças</h2>
       </div>
-      <label class="busca">
+      <label class="busca" for="busca">
         <span class="sr-only">Buscar produto</span>
-        <input type="search" id="busca" placeholder="Buscar camiseta, tênis, bolsa..." autocomplete="off">
+        <input type="search" id="busca" placeholder="Buscar camiseta, tênis, bolsa..." autocomplete="off" aria-describedby="busca-ajuda">
       </label>
     </div>
 
     <div class="filtros" role="group" aria-label="Filtrar por categoria" id="filtros"></div>
+    <p class="busca-ajuda" id="busca-ajuda">Sua última busca e categoria ficam salvas neste aparelho e são restauradas ao voltar. <button type="button" class="limpar-filtros" id="limpar-filtros" hidden>Limpar busca e filtro</button></p>
     <p class="resultado" id="resultado" aria-live="polite"></p>
     <div class="grade" id="grade"></div>
     <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outra busca ou categoria.</p>
   </section>
 
+  <section class="provador revelar" id="provador" aria-labelledby="titulo-provador">
+    <p class="selo">Provador de combinações</p>
+    <h2 id="titulo-provador">Monte seu look</h2>
+    <p class="secao-intro">Escolha uma peça de roupa, um calçado e um acessório do próprio catálogo, veja a prévia e o total, e adicione o look inteiro à sacola de uma vez.</p>
+    <div class="provador-grade">
+      <div class="provador-escolhas">
+        <div class="provador-campo">
+          <label for="look-roupa">Roupa</label>
+          <select id="look-roupa"></select>
+          <label for="look-roupa-variacao">Variação da roupa</label>
+          <select id="look-roupa-variacao"></select>
+        </div>
+        <div class="provador-campo">
+          <label for="look-calcado">Calçado</label>
+          <select id="look-calcado"></select>
+          <label for="look-calcado-variacao">Variação do calçado</label>
+          <select id="look-calcado-variacao"></select>
+        </div>
+        <div class="provador-campo">
+          <label for="look-acessorio">Acessório</label>
+          <select id="look-acessorio"></select>
+          <label for="look-acessorio-variacao">Variação do acessório</label>
+          <select id="look-acessorio-variacao"></select>
+        </div>
+      </div>
+      <div class="provador-previa" id="look-previa" aria-live="polite"></div>
+    </div>
+    <p class="look-total">Total do look: <strong id="look-total">R$ 0,00</strong> <span>(preços fictícios)</span></p>
+    <div class="acoes-linha">
+      <button type="button" class="cta" id="adicionar-look">Adicionar look inteiro à sacola</button>
+      <button type="button" class="botao-secundario" id="salvar-look">Salvar combinação neste aparelho</button>
+      <button type="button" class="botao-secundario" id="limpar-look" hidden>Apagar combinação salva</button>
+    </div>
+    <p class="nota" id="look-msg" aria-live="polite">A combinação salva fica só neste navegador e volta quando você abrir a página de novo.</p>
+  </section>
+
+  <section class="desejos revelar" id="desejos" aria-labelledby="titulo-desejos">
+    <p class="selo">Lista de desejos</p>
+    <h2 id="titulo-desejos">Suas peças favoritas</h2>
+    <p class="secao-intro">Toque em “Favoritar” em qualquer produto do catálogo. A lista fica salva neste aparelho e pode ser compartilhada por um link que leva só os códigos das peças — nenhum dado pessoal vai no link.</p>
+
+    <div class="desejos-compartilhados" id="desejos-compartilhados" hidden>
+      <h3>Lista compartilhada com você</h3>
+      <p class="nota" id="desejos-compartilhados-msg" aria-live="polite"></p>
+      <div class="desejos-lista" id="desejos-compartilhados-lista"></div>
+      <p class="look-total" id="desejos-compartilhados-total" hidden>Total da lista recebida: <strong></strong></p>
+      <div class="acoes-linha" id="desejos-compartilhados-acoes" hidden>
+        <button type="button" class="cta" id="adicionar-compartilhados">Adicionar lista recebida à sacola</button>
+        <button type="button" class="botao-secundario" id="salvar-compartilhados">Salvar na minha lista</button>
+      </div>
+    </div>
+
+    <h3>Minha lista</h3>
+    <div class="desejos-lista" id="desejos-lista"></div>
+    <p class="vazio" id="desejos-vazio">Sua lista está vazia. Favorite uma peça no catálogo para ela aparecer aqui.</p>
+    <p class="look-total" id="desejos-total" hidden>Total dos favoritos: <strong></strong></p>
+    <label class="campo" for="desejos-link">Link da minha lista (só códigos de produtos, sem dado pessoal)
+      <input id="desejos-link" type="text" readonly placeholder="Favorite uma peça para gerar o link">
+    </label>
+    <div class="acoes-linha">
+      <button type="button" class="botao-secundario" id="copiar-desejos" disabled>Copiar link</button>
+      <button type="button" class="cta" id="compartilhar-desejos" disabled>Compartilhar lista</button>
+      <button type="button" class="botao-secundario" id="adicionar-desejos" disabled>Adicionar favoritos à sacola</button>
+    </div>
+    <p class="nota" id="desejos-msg" aria-live="polite">Quem abrir o link vê esta lista demonstrativa e pode adicionar as peças à sacola. A lista aceita até 12 peças.</p>
+  </section>
+
+  <section class="atendimento revelar" id="atendimento" aria-labelledby="titulo-atendimento">
+    <p class="selo">Atendimento inicial</p>
+    <h2 id="titulo-atendimento">Responda rapidinho e monte um orçamento</h2>
+    <p class="secao-intro">Quatro perguntas curtas e a loja sugere peças reais deste catálogo dentro da faixa de preço escolhida, com o total demonstrativo pronto para enviar pelo WhatsApp fictício.</p>
+    <form id="form-atendimento">
+      <fieldset>
+        <legend>1. Para quem é?</legend>
+        <div class="opcoes-rapidas">
+          <label><input type="radio" name="atend-quem" value="Para mim" checked> Para mim</label>
+          <label><input type="radio" name="atend-quem" value="Para presentear"> Para presentear</label>
+          <label><input type="radio" name="atend-quem" value="Ainda não sei"> Ainda não sei</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Qual é a ocasião?</legend>
+        <div class="opcoes-rapidas">
+          <label><input type="radio" name="atend-ocasiao" value="dia-a-dia" checked> Dia a dia</label>
+          <label><input type="radio" name="atend-ocasiao" value="trabalho"> Trabalho</label>
+          <label><input type="radio" name="atend-ocasiao" value="evento"> Festa ou evento</label>
+          <label><input type="radio" name="atend-ocasiao" value="passeio"> Passeio ou viagem</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Qual tamanho você usa?</legend>
+        <div class="opcoes-rapidas">
+          <label><input type="radio" name="atend-tamanho" value="P"> Roupa P</label>
+          <label><input type="radio" name="atend-tamanho" value="M"> Roupa M</label>
+          <label><input type="radio" name="atend-tamanho" value="G"> Roupa G</label>
+          <label><input type="radio" name="atend-tamanho" value="GG"> Roupa GG</label>
+          <label><input type="radio" name="atend-tamanho" value="calcado-34-37"> Calçado 34–37</label>
+          <label><input type="radio" name="atend-tamanho" value="calcado-38-42"> Calçado 38–42</label>
+          <label><input type="radio" name="atend-tamanho" value="nao-sei" checked> Não sei — confirmar depois</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. Quanto você quer gastar?</legend>
+        <div class="opcoes-rapidas">
+          <label><input type="radio" name="atend-faixa" value="150"> Até R$ 150</label>
+          <label><input type="radio" name="atend-faixa" value="300" checked> Até R$ 300</label>
+          <label><input type="radio" name="atend-faixa" value="500"> Até R$ 500</label>
+          <label><input type="radio" name="atend-faixa" value="sem-limite"> Sem limite definido</label>
+        </div>
+      </fieldset>
+      <button type="submit" class="cta">Montar minha sugestão</button>
+    </form>
+    <div class="atendimento-resultado" id="atendimento-resultado" aria-live="polite">
+      <p class="nota">A sugestão aparece aqui, com as peças, as variações e o total demonstrativo.</p>
+    </div>
+    <div class="acoes-linha" id="atendimento-acoes" hidden>
+      <button type="button" class="botao-secundario" id="adicionar-sugestao">Adicionar sugestão à sacola</button>
+      <button type="button" class="cta whatsapp" id="enviar-sugestao-whatsapp">Enviar orçamento pelo WhatsApp</button>
+    </div>
+    <p class="nota">Orçamento demonstrativo com preços fictícios. O botão abre o WhatsApp com número fictício e a mensagem pronta com suas respostas, as peças sugeridas e o total.</p>
+  </section>
+
   <section class="info" id="entrega">
     <article>
       <h3>Entrega*</h3>
-      <p>Envio em até 2 dias úteis após a confirmação do pedido. Frete calculado no atendimento pelo WhatsApp.</p>
+      <p>Envio em até 2 dias úteis após a confirmação do pedido. Na sacola, você pode estimar o frete pelo CEP: é uma estimativa demonstrativa e fictícia, por faixa de CEP, sem cobrança real.</p>
     </article>
     <article>
       <h3>Troca fácil*</h3>
@@ -140,6 +276,22 @@
       <p>Não. O estoque exibido em alguns produtos é demonstrativo, só para mostrar como o aviso apareceria em uma loja real com estoque de verdade.</p>
     </details>
     <details>
+      <summary>Como funciona a estimativa de frete pelo CEP?</summary>
+      <p>Na sacola, informe um CEP no formato 00000-000 e toque em “Calcular estimativa”. O valor e o prazo são fictícios e demonstrativos, calculados só pela faixa do primeiro dígito do CEP, e entram no total estimado e na mensagem do WhatsApp identificados como demonstração. Nenhum frete real é cobrado nesta página.</p>
+    </details>
+    <details>
+      <summary>Como escolho o tamanho certo?</summary>
+      <p>Abra os detalhes do produto e consulte o “Guia de tamanhos demonstrativo”: roupas trazem medidas em centímetros, calçados trazem o comprimento do pé por numeração e acessórios trazem as dimensões da peça. As medidas são fictícias, apenas para demonstrar o guia.</p>
+    </details>
+    <details>
+      <summary>Como funcionam o provador, a lista de desejos e o atendimento inicial?</summary>
+      <p>No <a href="#provador">provador</a>, você combina roupa, calçado e acessório do catálogo, vê o total e adiciona o look inteiro à sacola; a combinação pode ficar salva neste aparelho. Na <a href="#desejos">lista de desejos</a>, suas peças favoritas ficam salvas e o link de compartilhamento leva só os códigos das peças, sem dado pessoal. No <a href="#atendimento">atendimento inicial</a>, quatro perguntas rápidas montam uma sugestão de peças dentro da faixa de preço escolhida, com total demonstrativo para enviar pelo WhatsApp fictício.</p>
+    </details>
+    <details>
+      <summary>A página funciona com internet fraca ou sem internet?</summary>
+      <p>Depois da primeira visita com internet, a parte essencial da página (texto, estilos e catálogo) fica guardada neste aparelho: se a conexão cair, um aviso aparece e você continua olhando o catálogo. O pedido pelo WhatsApp precisa da internet de volta. Abrindo o arquivo direto no aparelho, sem servidor, a página também funciona — só não guarda essa cópia.</p>
+    </details>
+    <details>
       <summary>Os produtos e preços são reais?</summary>
       <p>Não. Esta é uma loja demonstrativa de portfólio: marca, produtos, preços e contato são fictícios.</p>
     </details>
@@ -153,12 +305,12 @@
 
 <div class="fundo" id="fundo" hidden></div>
 
-<dialog class="modal" id="modal-produto" aria-labelledby="modal-nome">
+<dialog class="modal" id="modal-produto" aria-labelledby="modal-nome" aria-describedby="modal-descricao">
   <button class="fechar" id="fechar-modal" aria-label="Fechar detalhes do produto">×</button>
   <div class="modal-visual" id="modal-visual" aria-hidden="true"></div>
   <div class="modal-corpo">
     <p class="selo" id="modal-categoria"></p>
-    <h2 id="modal-nome"></h2>
+    <h2 id="modal-nome" tabindex="-1"></h2>
     <p id="modal-descricao"></p>
     <p class="preco" id="modal-preco"></p>
     <p class="estoque-demo" id="modal-estoque" hidden></p>
@@ -166,12 +318,21 @@
       <legend id="legenda-variacao">Tamanho</legend>
       <div class="variacoes" id="modal-variacoes"></div>
     </fieldset>
-    <label class="quantidade">Quantidade
-      <input type="number" id="modal-quantidade" min="1" max="10" value="1">
+    <details class="guia-tamanhos" id="modal-guia">
+      <summary>Guia de tamanhos demonstrativo</summary>
+      <div id="modal-guia-conteudo"></div>
+    </details>
+    <label class="quantidade" for="modal-quantidade">Quantidade
+      <input type="number" id="modal-quantidade" min="1" max="10" value="1" inputmode="numeric">
     </label>
     <button class="cta largo" id="adicionar-modal">Adicionar à sacola</button>
     <button class="cta largo whatsapp" id="comprar-whatsapp-modal" type="button">Comprar pelo WhatsApp</button>
+    <button class="botao-secundario largo" id="favoritar-modal" type="button" aria-pressed="false">Favoritar</button>
     <p class="nota">Compra rápida demonstrativa: abre o WhatsApp com número fictício e a mensagem pronta com produto, variação, quantidade e preço.</p>
+    <section class="combine-com" aria-labelledby="combine-titulo">
+      <h3 id="combine-titulo">Combine com</h3>
+      <div id="modal-combine"></div>
+    </section>
   </div>
 </dialog>
 
@@ -185,20 +346,32 @@
   <form class="cupom" id="form-cupom">
     <label for="cupom">Cupom demonstrativo</label>
     <div>
-      <input id="cupom" placeholder="Ex.: BEMVINDA10" autocomplete="off">
+      <input id="cupom" placeholder="Ex.: BEMVINDA10" autocomplete="off" aria-describedby="cupom-msg">
       <button type="submit">Aplicar</button>
     </div>
     <p class="cupom-msg" id="cupom-msg" aria-live="polite"></p>
   </form>
+  <form class="frete" id="form-frete" novalidate>
+    <label for="cep">Estimar frete pelo CEP (demonstrativo)</label>
+    <div>
+      <input id="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9" aria-describedby="cep-ajuda cep-msg">
+      <button type="submit">Calcular estimativa</button>
+    </div>
+    <p class="cep-ajuda" id="cep-ajuda">Estimativa fictícia, só pela faixa do primeiro dígito do CEP: 0–1: R$ 14,90 (2–4 dias úteis); 2–3: R$ 19,90 (3–6 dias úteis); 4–6: R$ 24,90 (5–9 dias úteis); 7–9: R$ 29,90 (7–12 dias úteis). Nenhum frete real é cobrado.</p>
+    <p class="cep-msg" id="cep-msg" aria-live="polite"></p>
+  </form>
   <dl class="totais">
     <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
     <div id="linha-desconto" hidden><dt>Desconto</dt><dd id="desconto">− R$ 0,00</dd></div>
-    <div class="total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+    <div><dt>Frete estimado (demonstrativo)</dt><dd id="frete-valor">a estimar pelo CEP</dd></div>
+    <div id="linha-prazo" hidden><dt>Prazo estimado (demonstrativo)</dt><dd id="prazo-frete"></dd></div>
+    <div class="total"><dt>Total estimado</dt><dd id="total">R$ 0,00</dd></div>
   </dl>
-  <label class="campo">Seu nome (opcional)
+  <p class="nota">Total demonstrativo: inclui o frete estimado acima quando calculado. Nenhuma cobrança real é feita nesta página.</p>
+  <label class="campo" for="nome-cliente">Seu nome (opcional)
     <input id="nome-cliente" placeholder="Como podemos te chamar?" autocomplete="name">
   </label>
-  <label class="campo">Observações (opcional)
+  <label class="campo" for="observacoes">Observações (opcional)
     <textarea id="observacoes" rows="2" placeholder="Entrega, retirada, horário..."></textarea>
   </label>
   <button class="botao-pagamento" id="ir-pagamento" disabled>Ir para o pagamento</button>
@@ -207,8 +380,8 @@
 </aside>
 
 <nav class="barra-pedido-mobile" aria-label="Pedido rápido">
-  <button type="button" class="barra-sacola" id="abrir-sacola-mobile">
-    Sacola <span class="contador" id="contador-sacola-mobile" aria-label="itens na sacola">0</span>
+  <button type="button" class="barra-sacola" id="abrir-sacola-mobile" aria-haspopup="dialog" aria-controls="sacola" aria-expanded="false">
+    Sacola <span class="contador" id="contador-sacola-mobile" role="status" aria-label="itens na sacola">0</span>
   </button>
   <button type="button" class="barra-orcamento" id="orcamento-whatsapp-mobile">Pedir orçamento no WhatsApp</button>
 </nav>
