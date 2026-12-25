@@ -9,6 +9,7 @@
 <meta property="og:description" content="Catálogo online com sacola e pedido pelo WhatsApp. Projeto demonstrativo de portfólio.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add("js-anim");setTimeout(function(){if(!document.querySelector(".titulo-cine"))document.documentElement.classList.remove("js-anim")},2500);</script>
@@ -26,6 +27,7 @@
     <a href="#catalogo">Catálogo</a>
     <a href="#colecao">Coleção</a>
     <a href="#entrega">Entrega e trocas</a>
+    <a href="#troca-facil">Troca fácil</a>
     <a href="#faq">Dúvidas</a>
   </nav>
   <button class="botao-sacola" id="abrir-sacola" aria-haspopup="dialog">
@@ -83,14 +85,40 @@
       <p>Envio em até 2 dias úteis após a confirmação do pedido. Frete calculado no atendimento pelo WhatsApp.</p>
     </article>
     <article>
-      <h3>Trocas*</h3>
-      <p>Troca de tamanho em até 30 dias, com a peça sem uso e com etiqueta.</p>
+      <h3>Troca fácil*</h3>
+      <p>Troca de tamanho ou cor em até 30 dias corridos após o recebimento, com a peça sem uso e com etiqueta. <a href="#troca-facil">Veja como funciona, passo a passo</a>.</p>
     </article>
     <article>
       <h3>Pagamento*</h3>
       <p>Pix, cartão de crédito ou pagamento na entrega/retirada, na etapa de pagamento da sacola. Nesta demonstração, nenhum pagamento real é processado.</p>
     </article>
     <p class="nota">*Informações fictícias, apenas para demonstrar a estrutura da loja.</p>
+  </section>
+
+  <section class="prova-social revelar" id="prova-social" aria-labelledby="titulo-prova-social">
+    <p class="selo">Confiança, sem inventar história</p>
+    <h2 id="titulo-prova-social">O que você pode conferir antes de pedir</h2>
+    <p class="prova-intro">Esta é uma loja demonstrativa, então aqui não há depoimentos, nomes ou avaliações inventadas. Em uma loja real, este espaço mostraria avaliações reais de clientes, com autorização. Enquanto isso, a confiança vem do que dá para verificar na própria página:</p>
+    <ul class="prova-lista">
+      <li><strong>Preço visível no catálogo</strong><span>Valor de cada peça antes de montar o pedido, sem surpresa no fechamento.</span></li>
+      <li><strong>Pedido registrado na mensagem</strong><span>Produto, variação, quantidade e total vão escritos no WhatsApp, para você conferir antes de enviar.</span></li>
+      <li><strong>Troca explicada antes da compra</strong><span>Prazo e passos da troca ficam nesta página, não escondidos depois do pedido.</span></li>
+      <li><strong>Demonstração rotulada</strong><span>Marca, produtos, estoque, prazos e contato fictícios estão identificados como demonstrativos.</span></li>
+    </ul>
+    <p class="nota">Espaço reservado, em uma loja real, para avaliações verdadeiras de clientes — nenhum depoimento fictício é exibido aqui.</p>
+  </section>
+
+  <section class="troca-facil revelar" id="troca-facil" aria-labelledby="titulo-troca-facil">
+    <p class="selo">Troca fácil*</p>
+    <h2 id="titulo-troca-facil">Não serviu? A troca é simples.</h2>
+    <p>Você tem até <strong>30 dias corridos após o recebimento</strong> para trocar tamanho ou cor, com a peça sem uso, sem lavagem e com a etiqueta. O prazo e as condições são fictícios, apenas para demonstrar como a loja real explicaria a troca.</p>
+    <ol class="passos-troca">
+      <li><strong>Chame no WhatsApp</strong><span>Envie o número do pedido e diga qual peça quer trocar.</span></li>
+      <li><strong>Escolha a nova opção</strong><span>Informe o novo tamanho ou a nova cor; a loja confirma a disponibilidade.</span></li>
+      <li><strong>Devolva a peça</strong><span>Embale a peça sem uso e com etiqueta e combine a devolução ou a coleta no atendimento.</span></li>
+      <li><strong>Receba a troca</strong><span>Após a conferência da peça devolvida, a nova opção é enviada ou fica disponível para retirada.</span></li>
+    </ol>
+    <p class="nota">*Condições demonstrativas. Em uma loja real, prazo, frete da troca e exceções são definidos pela empresa e devem respeitar o Código de Defesa do Consumidor.</p>
   </section>
 
   <section class="faq" id="faq">
@@ -100,8 +128,16 @@
       <p>Adicione os produtos à sacola, confira os itens e toque em “Enviar pedido pelo WhatsApp”. A mensagem já vai pronta com produtos, tamanhos e total.</p>
     </details>
     <details>
-      <summary>Posso trocar o tamanho?</summary>
-      <p>Nesta loja demonstrativa, a troca fictícia é em até 30 dias. Em uma loja real, as condições são definidas pela empresa.</p>
+      <summary>Como funciona a troca fácil?</summary>
+      <p>Nesta demonstração, o prazo fictício é de até 30 dias corridos após o recebimento, com a peça sem uso e com etiqueta. Os passos são: chamar no WhatsApp com o número do pedido, escolher o novo tamanho ou cor, devolver a peça e receber a troca após a conferência. Veja a <a href="#troca-facil">seção de troca fácil</a>. Em uma loja real, as condições são definidas pela empresa.</p>
+    </details>
+    <details>
+      <summary>Posso comprar um produto direto pelo WhatsApp, sem usar a sacola?</summary>
+      <p>Sim. Use o botão “Comprar pelo WhatsApp” no produto ou nos detalhes dele: a mensagem já vai pronta com produto, variação e preço. Nesta demonstração, o número é fictício e nenhum pedido real é feito.</p>
+    </details>
+    <details>
+      <summary>O aviso de últimas unidades é real?</summary>
+      <p>Não. O estoque exibido em alguns produtos é demonstrativo, só para mostrar como o aviso apareceria em uma loja real com estoque de verdade.</p>
     </details>
     <details>
       <summary>Os produtos e preços são reais?</summary>
@@ -125,6 +161,7 @@
     <h2 id="modal-nome"></h2>
     <p id="modal-descricao"></p>
     <p class="preco" id="modal-preco"></p>
+    <p class="estoque-demo" id="modal-estoque" hidden></p>
     <fieldset>
       <legend id="legenda-variacao">Tamanho</legend>
       <div class="variacoes" id="modal-variacoes"></div>
@@ -133,6 +170,8 @@
       <input type="number" id="modal-quantidade" min="1" max="10" value="1">
     </label>
     <button class="cta largo" id="adicionar-modal">Adicionar à sacola</button>
+    <button class="cta largo whatsapp" id="comprar-whatsapp-modal" type="button">Comprar pelo WhatsApp</button>
+    <p class="nota">Compra rápida demonstrativa: abre o WhatsApp com número fictício e a mensagem pronta com produto, variação, quantidade e preço.</p>
   </div>
 </dialog>
 
@@ -167,7 +206,14 @@
   <p class="nota">Botão demonstrativo: abre o WhatsApp com número fictício e a mensagem do pedido pronta.</p>
 </aside>
 
-<script src="script.js"></script>
+<nav class="barra-pedido-mobile" aria-label="Pedido rápido">
+  <button type="button" class="barra-sacola" id="abrir-sacola-mobile">
+    Sacola <span class="contador" id="contador-sacola-mobile" aria-label="itens na sacola">0</span>
+  </button>
+  <button type="button" class="barra-orcamento" id="orcamento-whatsapp-mobile">Pedir orçamento no WhatsApp</button>
+</nav>
+
+<script src="script.js" defer></script>
 
 <!-- Etapa de pagamento demonstrativa: nenhum pagamento real é processado nesta página. -->
 <dialog class="pgto-modal" id="pgto-modal" aria-labelledby="pgto-titulo">

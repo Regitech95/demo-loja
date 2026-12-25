@@ -339,3 +339,76 @@ html.rolou-pagina .indicador-rolagem { transform: translate(-50%, 8px); }
 }
 
 @media (max-width: 899px) { .indicador-rolagem { display: none; } }
+
+/* ---------- Últimas unidades (estoque demonstrativo) ---------- */
+.estoque-demo{
+  align-self:flex-start;margin:0;background:#fef3c7;color:#92400e;
+  border:1px solid #f59e0b;border-radius:999px;padding:.3rem .75rem;
+  font-size:.82rem;font-weight:800;
+}
+.modal-corpo .estoque-demo{color:#92400e}
+
+/* ---------- Compra rápida pelo WhatsApp no card ---------- */
+.cartao-acoes{flex-wrap:wrap}
+.cartao-acoes .comprar-whats{
+  flex:1 1 100%;border:0;background:var(--verde);color:#fff;
+}
+.cartao-acoes .comprar-whats:hover{filter:brightness(1.08)}
+
+/* ---------- Prova social honesta e troca fácil ---------- */
+.prova-social,.troca-facil{padding:1rem 0 3rem}
+.prova-intro,.troca-facil>p{color:var(--suave);max-width:46rem}
+.prova-lista{
+  list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:1rem;
+}
+.prova-lista li{
+  background:#fff;border:1px solid var(--borda);border-radius:var(--raio);
+  padding:1.2rem;display:grid;gap:.35rem;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease;
+}
+.prova-lista li:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+.prova-lista span{color:var(--suave)}
+.passos-troca{
+  list-style:none;counter-reset:passo-troca;padding:0;margin:1.4rem 0;
+  display:grid;gap:1rem;
+}
+.passos-troca li{
+  counter-increment:passo-troca;background:#fff;border:1px solid var(--borda);
+  border-radius:var(--raio);padding:1.2rem 1.2rem 1.2rem 4.2rem;position:relative;
+  display:grid;gap:.35rem;
+}
+.passos-troca li::before{
+  content:counter(passo-troca);position:absolute;left:1.1rem;top:1.1rem;
+  width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--marca-2);color:#fff;font-weight:800;
+}
+.passos-troca span{color:var(--suave)}
+@media(min-width:640px){
+  .prova-lista{grid-template-columns:repeat(2,1fr)}
+  .passos-troca{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- Barra fixa de pedido no celular ---------- */
+.barra-pedido-mobile{display:none}
+@media(max-width:899px){
+  /* Espaço reservado para a barra nunca cobrir o fim do conteúdo. */
+  body{padding-bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
+  .barra-pedido-mobile{
+    position:fixed;left:0;right:0;bottom:0;z-index:35;
+    display:flex;gap:.6rem;
+    padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));
+    background:rgba(250,247,242,.96);backdrop-filter:blur(10px);
+    border-top:1px solid var(--borda);
+    box-shadow:0 -10px 28px rgba(60,35,15,.14);
+  }
+  .barra-pedido-mobile button{
+    border-radius:999px;padding:.8rem .9rem;font:inherit;font-weight:800;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  }
+  .barra-sacola{flex:0 0 auto;border:1px solid var(--texto);background:#fff;color:var(--texto)}
+  .barra-orcamento{flex:1;border:0;background:var(--verde);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+  .prova-lista li{transition:none}
+}
+

@@ -4,17 +4,17 @@ const WHATSAPP_LOJA = "5500000000000"; // número fictício demonstrativo
 const CUPONS = { "BEMVINDA10": 0.10 };
 
 const PRODUTOS = [
-  { id: 1, nome: "Camiseta Essencial", categoria: "Roupas", preco: 79.90, selo: "Mais vendida", cor: "linear-gradient(145deg,#7c2d12,#ea580c)", inicial: "C", descricao: "Algodão macio, modelagem reta e gola reforçada para o uso diário.", variacoes: ["P", "M", "G", "GG"], rotuloVariacao: "Tamanho" },
+  { id: 1, nome: "Camiseta Essencial", categoria: "Roupas", preco: 79.90, estoqueDemo: 3, selo: "Mais vendida", cor: "linear-gradient(145deg,#7c2d12,#ea580c)", inicial: "C", descricao: "Algodão macio, modelagem reta e gola reforçada para o uso diário.", variacoes: ["P", "M", "G", "GG"], rotuloVariacao: "Tamanho" },
   { id: 2, nome: "Calça Jeans Reta", categoria: "Roupas", preco: 189.90, selo: "Nova", cor: "linear-gradient(145deg,#1e3a5f,#2563eb)", inicial: "J", descricao: "Jeans com elastano, cintura média e barra clássica que combina com tudo.", variacoes: ["38", "40", "42", "44", "46"], rotuloVariacao: "Numeração" },
   { id: 3, nome: "Vestido Midi Floral", categoria: "Roupas", preco: 219.90, selo: "", cor: "linear-gradient(145deg,#831843,#db2777)", inicial: "V", descricao: "Tecido leve com caimento solto, ideal para dias quentes e ocasiões especiais.", variacoes: ["P", "M", "G"], rotuloVariacao: "Tamanho" },
   { id: 4, nome: "Jaqueta Corta-Vento", categoria: "Roupas", preco: 249.90, selo: "Coleção", cor: "linear-gradient(145deg,#134e4a,#0d9488)", inicial: "J", descricao: "Leve, com capuz e bolsos com zíper para proteger do vento e da garoa.", variacoes: ["P", "M", "G", "GG"], rotuloVariacao: "Tamanho" },
-  { id: 5, nome: "Tênis Urbano Branco", categoria: "Calçados", preco: 299.90, selo: "Mais vendido", cor: "linear-gradient(145deg,#44403c,#a8a29e)", inicial: "T", descricao: "Solado macio e cabedal respirável para caminhar o dia todo com conforto.", variacoes: ["36", "37", "38", "39", "40", "41", "42"], rotuloVariacao: "Numeração" },
+  { id: 5, nome: "Tênis Urbano Branco", categoria: "Calçados", preco: 299.90, estoqueDemo: 2, selo: "Mais vendido", cor: "linear-gradient(145deg,#44403c,#a8a29e)", inicial: "T", descricao: "Solado macio e cabedal respirável para caminhar o dia todo com conforto.", variacoes: ["36", "37", "38", "39", "40", "41", "42"], rotuloVariacao: "Numeração" },
   { id: 6, nome: "Sandália Conforto", categoria: "Calçados", preco: 129.90, selo: "", cor: "linear-gradient(145deg,#92400e,#f59e0b)", inicial: "S", descricao: "Palmilha anatômica e tiras ajustáveis para acompanhar sua rotina.", variacoes: ["34", "35", "36", "37", "38", "39"], rotuloVariacao: "Numeração" },
   { id: 7, nome: "Bota Cano Curto", categoria: "Calçados", preco: 349.90, selo: "Coleção", cor: "linear-gradient(145deg,#292524,#78350f)", inicial: "B", descricao: "Acabamento fosco e salto baixo estável, perfeita para o inverno urbano.", variacoes: ["35", "36", "37", "38", "39", "40"], rotuloVariacao: "Numeração" },
-  { id: 8, nome: "Bolsa Transversal", categoria: "Acessórios", preco: 159.90, selo: "", cor: "linear-gradient(145deg,#581c87,#9333ea)", inicial: "B", descricao: "Compartimentos internos e alça regulável para levar o essencial com estilo.", variacoes: ["Preta", "Caramelo", "Off-white"], rotuloVariacao: "Cor" },
+  { id: 8, nome: "Bolsa Transversal", categoria: "Acessórios", preco: 159.90, estoqueDemo: 4, selo: "", cor: "linear-gradient(145deg,#581c87,#9333ea)", inicial: "B", descricao: "Compartimentos internos e alça regulável para levar o essencial com estilo.", variacoes: ["Preta", "Caramelo", "Off-white"], rotuloVariacao: "Cor" },
   { id: 9, nome: "Óculos de Sol Retrô", categoria: "Acessórios", preco: 119.90, selo: "Nova", cor: "linear-gradient(145deg,#713f12,#eab308)", inicial: "Ó", descricao: "Armação leve com proteção UV e estojo rígido incluso.", variacoes: ["Tartaruga", "Preto"], rotuloVariacao: "Cor" },
   { id: 10, nome: "Boné Aba Curva", categoria: "Acessórios", preco: 69.90, selo: "", cor: "linear-gradient(145deg,#14532d,#22c55e)", inicial: "B", descricao: "Tecido respirável e fecho ajustável, um clássico para qualquer look.", variacoes: ["Preto", "Bege", "Azul"], rotuloVariacao: "Cor" },
-  { id: 11, nome: "Relógio Minimalista", categoria: "Acessórios", preco: 279.90, selo: "Destaque", cor: "linear-gradient(145deg,#0f172a,#475569)", inicial: "R", descricao: "Mostrador limpo, pulseira em couro sintético e resistência a respingos.", variacoes: ["Preto", "Marrom"], rotuloVariacao: "Pulseira" },
+  { id: 11, nome: "Relógio Minimalista", categoria: "Acessórios", preco: 279.90, estoqueDemo: 2, selo: "Destaque", cor: "linear-gradient(145deg,#0f172a,#475569)", inicial: "R", descricao: "Mostrador limpo, pulseira em couro sintético e resistência a respingos.", variacoes: ["Preto", "Marrom"], rotuloVariacao: "Pulseira" },
   { id: 12, nome: "Mochila Urbana", categoria: "Acessórios", preco: 199.90, selo: "", cor: "linear-gradient(145deg,#7f1d1d,#ef4444)", inicial: "M", descricao: "Bolso acolchoado para notebook e vários compartimentos organizadores.", variacoes: ["Cinza", "Preta"], rotuloVariacao: "Cor" }
 ];
 
@@ -23,6 +23,26 @@ const estado = { categoria: "Todas", busca: "", sacola: [], cupom: null, produto
 const $ = (s) => document.querySelector(s);
 const moeda = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// Estoque apenas demonstrativo (campo estoqueDemo em alguns produtos):
+// mostra como o aviso de últimas unidades apareceria numa loja real,
+// sem criar urgência falsa — o selo diz que é demonstrativo.
+const LIMITE_ULTIMAS_UNIDADES = 5;
+function textoEstoqueDemo(produto) {
+  if (!Number.isFinite(produto.estoqueDemo) || produto.estoqueDemo > LIMITE_ULTIMAS_UNIDADES) return "";
+  return `Últimas unidades — estoque demonstrativo: ${produto.estoqueDemo}`;
+}
+
+// Compra rápida: monta a mensagem de um único produto (com variação,
+// quantidade e preço) para o WhatsApp fictício, sem passar pela sacola.
+function comprarRapidoWhatsApp(produto, variacao, quantidade = 1, confirmarVariacao = false) {
+  const qtd = Math.max(1, Math.min(10, quantidade || 1));
+  let mensagem = "Olá! Quero comprar este produto na Vitrine Urbana:\n\n";
+  mensagem += `• ${qtd}x ${produto.nome} (${produto.rotuloVariacao}: ${variacao}${confirmarVariacao ? " — confirmar no atendimento" : ""}) — ${moeda(produto.preco)} un.`;
+  mensagem += `\nTotal do item: ${moeda(produto.preco * qtd)}`;
+  mensagem += "\n\nPode me passar as opções de entrega e pagamento?";
+  window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener");
+}
 
 function categorias() {
   return ["Todas", ...new Set(PRODUTOS.map((p) => p.categoria))];
@@ -59,9 +79,11 @@ function renderizarCatalogo() {
         <h3>${p.nome}</h3>
         <p>${p.descricao}</p>
         <p class="preco">${moeda(p.preco)}</p>
+        ${textoEstoqueDemo(p) ? `<p class="estoque-demo">${textoEstoqueDemo(p)}</p>` : ""}
         <div class="cartao-acoes">
           <button type="button" class="ver" data-ver="${p.id}">Ver detalhes</button>
           <button type="button" class="adicionar" data-adicionar="${p.id}">Adicionar</button>
+          <button type="button" class="comprar-whats" data-whats="${p.id}" aria-label="Comprar ${p.nome} pelo WhatsApp">Comprar pelo WhatsApp</button>
         </div>
       </div>
     </article>`).join("");
@@ -69,6 +91,12 @@ function renderizarCatalogo() {
   document.querySelectorAll("[data-adicionar]").forEach((b) => b.addEventListener("click", () => {
     const produto = PRODUTOS.find((p) => p.id === Number(b.dataset.adicionar));
     adicionarASacola(produto, produto.variacoes[0], 1);
+  }));
+  document.querySelectorAll("[data-whats]").forEach((b) => b.addEventListener("click", () => {
+    const produto = PRODUTOS.find((p) => p.id === Number(b.dataset.whats));
+    // No card ainda não há variação escolhida: vai a primeira como
+    // referência, e a pessoa confirma ou troca no atendimento.
+    comprarRapidoWhatsApp(produto, produto.variacoes[0], 1, true);
   }));
 }
 
@@ -82,6 +110,9 @@ function abrirModal(id) {
   $("#modal-nome").textContent = p.nome;
   $("#modal-descricao").textContent = p.descricao;
   $("#modal-preco").textContent = moeda(p.preco);
+  const estoqueModal = $("#modal-estoque");
+  estoqueModal.textContent = textoEstoqueDemo(p);
+  estoqueModal.hidden = !textoEstoqueDemo(p);
   $("#legenda-variacao").textContent = p.rotuloVariacao;
   $("#modal-quantidade").value = 1;
   renderizarVariacoes();
@@ -114,7 +145,9 @@ function totais() {
 
 function renderizarSacola() {
   const itens = estado.sacola;
-  $("#contador-sacola").textContent = itens.reduce((s, i) => s + i.quantidade, 0);
+  const totalItens = itens.reduce((s, i) => s + i.quantidade, 0);
+  $("#contador-sacola").textContent = totalItens;
+  $("#contador-sacola-mobile").textContent = totalItens;
   $("#sacola-vazia").hidden = itens.length > 0;
   $("#sacola-itens").innerHTML = itens.map((i, indice) => `
     <div class="item">
@@ -201,6 +234,15 @@ $("#form-cupom").addEventListener("submit", (e) => {
   renderizarSacola();
 });
 $("#enviar-pedido").addEventListener("click", enviarPedido);
+$("#comprar-whatsapp-modal").addEventListener("click", () => {
+  const qtd = Math.max(1, Math.min(10, Number($("#modal-quantidade").value) || 1));
+  comprarRapidoWhatsApp(estado.produtoModal, estado.variacaoModal, qtd);
+});
+$("#abrir-sacola-mobile").addEventListener("click", abrirSacola);
+$("#orcamento-whatsapp-mobile").addEventListener("click", () => {
+  const mensagem = "Olá! Quero fazer um pedido / pedir um orçamento na Vitrine Urbana. Pode me ajudar a escolher?";
+  window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener");
+});
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("#sacola").hidden) fecharSacola();
 });

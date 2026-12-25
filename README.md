@@ -12,6 +12,12 @@ Projeto demonstrativo de portfólio: loja virtual com catálogo, sacola de compr
 - Sacola lateral com quantidades, subtotal e total em reais
 - Cupom demonstrativo (`BEMVINDA10`, 10% de desconto)
 - Pedido montado automaticamente e enviado pelo WhatsApp, com itens, variações, desconto e total
+- Aviso de últimas unidades em produtos selecionados, com estoque demonstrativo nos dados (`estoqueDemo`) e selo rotulado como demonstrativo no card e nos detalhes — sem urgência inventada
+- Compra rápida pelo WhatsApp: botão em cada produto e nos detalhes, com mensagem pronta (produto, variação, quantidade e preço) para o número fictício, além do fluxo da sacola
+- Barra fixa no celular com sacola (contador sincronizado) e botão de pedido/orçamento pelo WhatsApp sempre visível, com espaço reservado para não cobrir o conteúdo
+- Seção de troca fácil com passo a passo e prazo fictício demonstrativo (30 dias), também explicada no FAQ
+- Prova social honesta e rotulada: nada de depoimento, nome ou avaliação inventados — a seção mostra o que dá para conferir na página e reserva o espaço para avaliações reais numa loja de verdade
+- Velocidade: script com `defer`, `preconnect` para as fontes e `display=swap`; a página não usa imagens, então não há mídia para carregar com lazy
 - Etapa de pagamento demonstrativa na sacola: Pix, cartão de crédito com parcelas ou pagar na entrega/retirada, com tela de confirmação (total já com desconto do cupom)
 - Seções de entrega, trocas, pagamento e dúvidas frequentes
 - Layout responsivo, pensado primeiro para o celular
@@ -49,7 +55,7 @@ Num projeto real, o pagamento entra por um **provedor/gateway reconhecido** (Pix
 
 ## Como adaptar para uma loja real
 
-1. Troque os produtos do array `PRODUTOS` em `script.js` (nome, categoria, preço, descrição e variações).
+1. Troque os produtos do array `PRODUTOS` em `script.js` (nome, categoria, preço, descrição e variações). O campo opcional `estoqueDemo` só deve virar estoque real se a loja tiver controle de estoque de verdade; sem isso, remova o campo para não exibir aviso de últimas unidades.
 2. Substitua `WHATSAPP_LOJA` pelo número real da loja, com DDI e DDD.
 3. Ajuste marca, cores e textos em `index.html` e `estilo.css`.
 4. Atualize entrega, trocas, pagamento e FAQ com as condições reais da empresa.
